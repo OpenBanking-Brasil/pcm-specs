@@ -1,4 +1,4 @@
-openapi: 3.0.0
+openapi: 3.0.1
 info:
   title: PCM-Openapi
   description: >
@@ -90,6 +90,7 @@ tags:
   - name: Credit Portability API
   - name: Security API
   - name: Payment Status
+  - name: Ciba API
 paths:
   /report-api/v1/private/report/:
     post:
@@ -336,7 +337,7 @@ paths:
           headers: {}
       security:
         - bearer: []
-  /report-api/v1/private/report/{fapiInteractonId}:
+  /report-api/v1/private/report/8b74b673-272c-48ce-8967-fd34ca85a45a:
     get:
       summary: Consulta um report em específico usando um identificador
       deprecated: false
@@ -355,14 +356,7 @@ paths:
       operationId: report-by-id
       tags:
         - Private API
-      parameters:
-        - name: fapiInteractonId
-          in: path
-          description: ''
-          required: true
-          example: ''
-          schema:
-            type: string
+      parameters: []
       responses:
         '200':
           description: ''
@@ -575,7 +569,7 @@ paths:
                       - ACCEPTED
                       - UNPAIRED
                       - PAIRED_INCONSISTENT
-                      - PAIRED
+                      - 'PAIRED '
                     example: ACCEPTED
                   message:
                     description: >-
@@ -1057,7 +1051,7 @@ paths:
                       - ACCEPTED
                       - UNPAIRED
                       - PAIRED_INCONSISTENT
-                      - PAIRED
+                      - 'PAIRED '
                     example: ACCEPTED
                   message:
                     description: >-
@@ -2373,11 +2367,6 @@ paths:
                 role: CLIENT
                 portabilityId: 54d5348c-1a3f-4ff4-a8a8-d0724fb806c6
                 creationDateTime: '2020-07-21T08:30:00Z'
-                productSubTypeCategory: CREDITO_PESSOAL_CLEAN
-                originalContractCET: '0.290000'
-                originalPropositionCET: '0.290000'
-                originalContractTerm: 57
-                propositionTerm: 30
                 creditPortabilityStatus: PENDING
                 statusUpdateDateTime: '2020-07-21T08:30:00Z'
                 rejectionReason: CANCELADO_PELO_CLIENTE
@@ -2396,11 +2385,6 @@ paths:
                 role: CLIENT
                 portabilityId: 54d5348c-1a3f-4ff4-a8a8-d0724fb806c6
                 creationDateTime: '2020-07-21T08:30:00Z'
-                productSubTypeCategory: CREDITO_PESSOAL_CLEAN
-                originalContractCET: '0.290000'
-                originalPropositionCET: '0.290000'
-                originalContractTerm: 57
-                propositionTerm: 30
                 creditPortabilityStatus: PENDING
                 statusUpdateDateTime: '2020-07-21T08:30:00Z'
                 rejectionReason: CANCELADO_PELO_CLIENTE
@@ -2419,11 +2403,6 @@ paths:
                 role: CLIENT
                 portabilityId: 54d5348c-1a3f-4ff4-a8a8-d0724fb806c6
                 creationDateTime: '2020-07-21T08:30:00Z'
-                productSubTypeCategory: CREDITO_PESSOAL_CLEAN
-                originalContractCET: '0.290000'
-                originalPropositionCET: '0.290000'
-                originalContractTerm: 57
-                propositionTerm: 30
                 creditPortabilityStatus: PENDING
                 statusUpdateDateTime: '2020-07-21T08:30:00Z'
                 rejectionReason: CANCELADO_PELO_CLIENTE
@@ -2442,11 +2421,6 @@ paths:
                 role: CLIENT
                 portabilityId: 54d5348c-1a3f-4ff4-a8a8-d0724fb806c6
                 creationDateTime: '2020-07-21T08:30:00Z'
-                productSubTypeCategory: CREDITO_PESSOAL_CLEAN
-                originalContractCET: '0.290000'
-                originalPropositionCET: '0.290000'
-                originalContractTerm: 57
-                propositionTerm: 30
                 creditPortabilityStatus: PENDING
                 statusUpdateDateTime: '2020-07-21T08:30:00Z'
                 rejectionReason: CANCELADO_PELO_CLIENTE
@@ -2495,26 +2469,6 @@ paths:
                       correlationId: wNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf,
                       status: DISCARDED,
                       message: 'Missing fields: ''statusCode'''
-          headers: {}
-        '207':
-          description: >-
-            O status 207 (Multi-Status) informa ao solicitante que o formato da
-            requisição está correto, mas que entradas do array contém erro de
-            validação em pelo menos 1 item. Ou seja, se todos os elementos do
-            array informado estiverem com falha de validação, a operação vai
-            devolver o status 207, e no corpo da resposta todos os elementos do
-            array vão estar com status DISCARDED e com sua respectiva mensagem.
-
-
-            A operação vai devolver um array com todos os resultados, e garante
-            que ele esteja na mesma ordem do array da requisição.
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/ReportResponse'
-              examples:
                 '4':
                   summary: Sucesso
                   value:
@@ -2534,6 +2488,57 @@ paths:
                     reportId: 424ad55c-36cc-4077-b85e-c22ea984cc4a
                     correlationId: 424ad55c-36cc-4077-b85e-c22ea984cc4a
                     status: ACCEPTED
+                '7':
+                  summary: Sucesso
+                  value:
+                    message: 'Invalid payload format: MUST be an array'
+                '8':
+                  summary: Sucesso
+                  value:
+                    message: Unauthorized
+                '9':
+                  summary: Sucesso
+                  value:
+                    message: Forbidden
+                '10':
+                  summary: Sucesso
+                  value:
+                    message: Content type not accepted
+                '11':
+                  summary: Sucesso
+                  value:
+                    message: Record limit exceeded
+                '12':
+                  summary: Sucesso
+                  value:
+                    message: Unsupported Media Type
+                '13':
+                  summary: Sucesso
+                  value:
+                    message: Too Many Requests
+                '14':
+                  summary: Sucesso
+                  value:
+                    message: Internal Server Error
+          headers: {}
+        '207':
+          description: >-
+            O status 207 (Multi-Status) informa ao solicitante que o formato da
+            requisição está correto, mas que entradas do array contém erro de
+            validação em pelo menos 1 item. Ou seja, se todos os elementos do
+            array informado estiverem com falha de validação, a operação vai
+            devolver o status 207, e no corpo da resposta todos os elementos do
+            array vão estar com status DISCARDED e com sua respectiva mensagem.
+
+
+            A operação vai devolver um array com todos os resultados, e garante
+            que ele esteja na mesma ordem do array da requisição.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportResponse'
           headers: {}
         '400':
           description: O formato do corpo da requisição não é um array.
@@ -2541,8 +2546,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GenericError'
-              example:
-                message: 'Invalid payload format: MUST be an array'
           headers: {}
         '401':
           description: >-
@@ -2552,8 +2555,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GenericError'
-              example:
-                message: Unauthorized
           headers: {}
         '403':
           description: >-
@@ -2563,8 +2564,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GenericError'
-              example:
-                message: Forbidden
           headers: {}
         '406':
           description: >-
@@ -2574,8 +2573,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GenericError'
-              example:
-                message: Content type not accepted
           headers: {}
         '413':
           description: ''
@@ -2583,8 +2580,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GenericError'
-              example:
-                message: Record limit exceeded
           headers: {}
         '415':
           description: >-
@@ -2594,8 +2589,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GenericError'
-              example:
-                message: Unsupported Media Type
           headers: {}
         '429':
           description: >-
@@ -2605,8 +2598,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GenericError'
-              example:
-                message: Too Many Requests
           headers: {}
         '500':
           description: É devolvido quando ocorre um erro não identificado no servidor
@@ -2614,8 +2605,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GenericError'
-              example:
-                message: Internal Server Error
           headers: {}
       security:
         - bearer: []
@@ -3028,7 +3017,10 @@ paths:
                 grant_type:
                   type: string
                   example: client_credentials
-            examples: {}
+            example:
+              client_id: 882ba573-787b-4462-bbd9-e3b39324aca7
+              client_secret: 882ba573-787b-4462-bbd9-e3b39324aca7
+              grant_type: client_credentials
       responses:
         '200':
           description: ''
@@ -3115,7 +3107,10 @@ paths:
                 grant_type:
                   type: string
                   example: client_credentials
-            examples: {}
+            example:
+              client_id: 882ba573-787b-4462-bbd9-e3b39324aca7
+              client_secret: 882ba573-787b-4462-bbd9-e3b39324aca7
+              grant_type: client_credentials
       responses:
         '200':
           description: ''
@@ -3276,6 +3271,701 @@ paths:
               schema:
                 type: object
                 properties: {}
+          headers: {}
+      security:
+        - bearer: []
+  /report-api/v2/ciba/server/notification:
+    post:
+      summary: Inclusão de report CIBA  para ciclo de notificações
+      deprecated: false
+      description: ''
+      operationId: add-reports-server-notification
+      tags:
+        - Ciba API
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/CibaNotification'
+              minItems: 1
+              maxItems: 5000
+            examples: {}
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportResponse'
+              example: "[\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    },\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    },\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    }\r\n]"
+          headers: {}
+        '207':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportResponse'
+              examples:
+                '2':
+                  summary: Report com um registro descartado.
+                  value:
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: ACCEPTED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: ACCEPTED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                '3':
+                  summary: Todos os registros com falha
+                  value:
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: 'Invalid payload format: MUST be an array'
+          headers: {}
+        '401':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Unauthorized
+          headers: {}
+        '403':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Forbidden
+          headers: {}
+        '406':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Content type not accepted
+          headers: {}
+        '413':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Record limit exceeded
+          headers: {}
+        '415':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Unsupported Media Type
+          headers: {}
+        '429':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Too Many Requests
+          headers: {}
+        '500':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Internal Server Error
+          headers: {}
+      security:
+        - bearer: []
+  /report-api/v2/ciba/server/approval:
+    post:
+      summary: Inclusão de report CIBA para ciclo de aprovação
+      deprecated: false
+      description: ''
+      operationId: add-reports-server-approval
+      tags:
+        - Ciba API
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/CibaApproval'
+              minItems: 1
+              maxItems: 5000
+            examples: {}
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportResponse'
+                minItems: 1
+              example: "[\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    },\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    },\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    }\r\n]"
+          headers: {}
+        '207':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportResponse'
+              examples:
+                '2':
+                  summary: Report com um registro descartado.
+                  value: "[\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    },\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    },\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"DISCARDED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n        \"message\": \"Missing fields: 'fapiInteractionId', 'endpoint'\"\r\n    }\r\n]"
+                '3':
+                  summary: Todos os registros com falha
+                  value:
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: 'Invalid payload format: MUST be an array'
+          headers: {}
+        '401':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Unauthorized
+          headers: {}
+        '403':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Forbidden
+          headers: {}
+        '406':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Content type not accepted
+          headers: {}
+        '413':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Record limit exceeded
+          headers: {}
+        '415':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Unsupported Media Type
+          headers: {}
+        '429':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Too Many Requests
+          headers: {}
+        '500':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Internal Server Error
+          headers: {}
+      security:
+        - bearer: []
+  /report-api/v2/ciba/server/cb:
+    post:
+      summary: Inclusão de report CIBA para ciclo de callback (papel server)
+      deprecated: false
+      description: ''
+      operationId: add-reports-server-cb
+      tags:
+        - Ciba API
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/CibaServerCb'
+              minItems: 1
+              maxItems: 5000
+            examples: {}
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportResponse'
+              example: "[\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    },\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    },\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    }\r\n]"
+          headers: {}
+        '207':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportResponse'
+              examples:
+                '2':
+                  summary: Report com um registro descartado.
+                  value:
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: ACCEPTED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                '3':
+                  summary: Todos os registros com falha
+                  value:
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: 'Invalid payload format: MUST be an array'
+          headers: {}
+        '401':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Unauthorized
+          headers: {}
+        '403':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Forbidden
+          headers: {}
+        '406':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Content type not accepted
+          headers: {}
+        '413':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Record limit exceeded
+          headers: {}
+        '415':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Unsupported Media Type
+          headers: {}
+        '429':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Too Many Requests
+          headers: {}
+        '500':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Internal Server Error
+          headers: {}
+      security:
+        - bearer: []
+  /report-api/v2/ciba/client/cb:
+    post:
+      summary: Inclusão de report CIBA para ciclo de callback (papel client)
+      deprecated: false
+      description: ''
+      operationId: add-reports-client-cb
+      tags:
+        - Ciba API
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/CibaClientCb'
+              minItems: 1
+              maxItems: 5000
+            examples: {}
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportResponse'
+              example: "[\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    },\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    },\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    }\r\n]"
+          headers: {}
+        '207':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportResponse'
+              examples:
+                '2':
+                  summary: Report com um registro descartado.
+                  value:
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: ACCEPTED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                '3':
+                  summary: Todos os registros com falha
+                  value:
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: 'Invalid payload format: MUST be an array'
+          headers: {}
+        '401':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example:
+                message: Unauthorized
+          headers: {}
+        '403':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Forbidden
+          headers: {}
+        '406':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Content type not accepted
+          headers: {}
+        '413':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Record limit exceeded
+          headers: {}
+        '415':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Unsupported Media Type
+          headers: {}
+        '429':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Too Many Requests
+          headers: {}
+        '500':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Internal Server Error
+          headers: {}
+      security:
+        - bearer: []
+  /report-api/v2/ciba/client/bc-authorize:
+    post:
+      summary: Inclusão de report CIBA para autorização
+      deprecated: false
+      description: ''
+      operationId: add-reports-bc-authorize
+      tags:
+        - Ciba API
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/CibaBcAuthorize'
+            examples: {}
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportResponse'
+              example: "[\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    },\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    },\r\n    {\r\n        \"reportId\": \"9a97c2df-b261-4fc2-aa66-d1b5168397da\",\r\n        \"status\": \"ACCEPTED\",\r\n        \"correlationId\": \"uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2\",\r\n    }\r\n]"
+          headers: {}
+        '207':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportResponse'
+              examples:
+                '2':
+                  summary: Report com um registro descartado.
+                  value:
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: ACCEPTED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                '3':
+                  summary: Todos os registros com falha
+                  value:
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+                    - reportId: 9a97c2df-b261-4fc2-aa66-d1b5168397da
+                      status: DISCARDED
+                      correlationId: uGQHwNupARo7I9E2PLJZph18a0M9y7DcUe7ITt3DqUOJd9NVjnskxf2
+                      message: 'Missing fields: ''fapiInteractionId'', ''endpoint'''
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: 'Invalid payload format: MUST be an array'
+          headers: {}
+        '401':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Unauthorized
+          headers: {}
+        '403':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Forbidden
+          headers: {}
+        '406':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Content type not accepted
+          headers: {}
+        '413':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Record limit exceeded
+          headers: {}
+        '415':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Unsupported Media Type
+          headers: {}
+        '429':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Too Many Requests
+          headers: {}
+        '500':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+              example:
+                message: Internal Server Error
           headers: {}
       security:
         - bearer: []
@@ -3531,6 +4221,8 @@ components:
               enum:
                 - PF
                 - PJ
+                - PESSOA_NATURAL
+                - PESSOA_JURÍDICA
               example: PJ
             localInstrument:
               type: string
@@ -3546,6 +4238,8 @@ components:
                 - AUTO
                 - QRDN
                 - QRES
+                - APDN
+                - APES
               example: MANU
             status:
               type: string
@@ -3577,8 +4271,15 @@ components:
             errorCodes:
               type: string
               description: >-
-                Registra os códigos de erro detalhados de uma requisição que resultou em um erro HTTP (série 4xx ou 5xx).
-                Caso o HTTP Code seja 4XX ou 5XX, esse campo deve ser preenchido com a lista das strings obtidas em ".errors[].code"
+                Registra os códigos de erro detalhados de uma requisição que
+                resultou em um erro HTTP (série 4xx ou 5xx).
+
+
+                Regras de preenchimento:
+
+                - Caso o HTTP Code seja 4XX ou 5XX, esse campo deve ser
+                preenchido com a lista das strings obtidas em ".errors[].code",
+                devendo constar apenas um código de erro.
               example: NAO_INFORMADO
             webhookEnable:
               type: string
@@ -3703,7 +4404,7 @@ components:
                 especificações das APIs do Open Finance.
               enum:
                 - CIBA_FLOW
-                - FIDO_FLOW
+                - ' FIDO_FLOW'
                 - HYBRID_FLOW
               example: HYBRID_FLOW
             paymentType:
@@ -3763,54 +4464,53 @@ components:
                 - CHANGE
               example: SCHEDULED
             dropReason:
-              description: >-
-                Regras:
-
-
-                • O campo dropReason deve ser adicionado nas informações do
-                campo additionalInfo que deverá ser enviado no reporte do
-                provedor do serviço consumido (papel SERVER)
-
-                • O reporte deverá ser feito por todos os transmissores de dados
-                e detentoras de conta. Para os casos em que ocorram falhas
-                técnicas que impossibilitem a verificação do CPF/CNPJ
-                (incluindo, mas não se limitando, a erros HTTP 4xx, 500 ou
-                timeout na resposta), o reporte deve ser realizado com o valor
-                NO_CREDENTIAL, Em jornadas de múltipla alçada de pessoas
-                jurídicas, quando a autenticação é bem-sucedida mas os poderes
-                constituídos são insuficientes para finalização do Hybrid Flow,
-                deve-se usar NO_AUTHORITY.
-
-                Diretrizes:
-
-
-                • NONE: quando o CPF (loggedUser) / CNPJ (businessEntity) possui
-                credencial autenticadora e poderes suficientes para prosseguir o
-                fluxo monitorado - exemplo: PF, cliente, que possui credencial
-                ativa, mas não se autenticou; cliente que se autenticou
-                utilizando a credencial correta.
-
-                • NO_CREDENTIAL: quando o CPF (loggedUser) / CNPJ
-                (businessEntity) não for cliente ou não possuir credencial
-                válida/ativa para prosseguir no fluxo monitorado ou quando o
-                HTTP response code for diferente de 201.
-
-                • NO_AUTHORITY: quando o CPF (loggedUser) / CNPJ
-                (businessEntity) consegue se autenticar, mas não dispõe de
-                poderes ou alçadas para prosseguir no fluxo de compartilhamento
-                de dados e serviços.
-
-                • NO_AUTHORITY_PERSON_MISMATCH: quando o CPF (loggedUser) não
-                possui relação com a credencial utilizada na etapa de
-                autenticação do Hybrid Flow - exemplo: consentimento criado para
-                um CPF e autenticado por outro; criado para um CNPJ e
-                autenticado por CPF sem relação com o CNPJ.
               type: string
+              description: >-
+                O campo dropReason deve ser adicionado nas informações do campo
+                additionalInfo que deverá ser enviado no reporte do provedor do
+                serviço consumido (papel SERVER)
+
+                NONE: O servidor confirmou que o CPF/CNPJ possui credencial
+                autenticadora apta a prosseguir e alçadas suficientes para o
+                fluxo, seja por verificação na sessão, seja por checagem em seus
+                registros. O drop, se houve, ocorreu por razão alheia a
+                credencial e alçadas, incluindo a não-conclusão ou não-resposta
+                do usuário dentro do prazo (abandono).
+
+
+                NO_CREDENTIAL: Quando o CPF/CNPJ não possui credencial
+                autenticadora cadastrada na instituição, por inexistência de
+                relacionamento ou por nunca ter habilitado credencial, alinhado
+                à definição de cliente da IN 706, §2.6.2.
+
+
+                CREDENTIAL_UNAVAILABLE: Quando o CPF/CNPJ possui credencial
+                autenticadora cadastrada mas ela está temporariamente
+                indisponível para uso (bloqueio por tentativas, expiração,
+                inativação, 2FA indisponível, bloqueio cautelar, KYC pendente),
+                ou quando uma falha técnica impede verificar o estado da
+                credencial. Em ambos os casos o usuário permanece reconhecido
+                como cliente para fins da IN 706, §2.6.2. Na impossibilidade
+                técnica de determinar o estado, classifica-se
+                CREDENTIAL_UNAVAILABLE; NO_CREDENTIAL fica reservado aos casos
+                de ausência comprovada de credencial.
+
+
+                NO_AUTHORITY: Quando o CPF/CNPJ possui credencial autenticadora
+                e consegue se autenticar, mas não dispõe de poderes ou alçadas
+                suficientes para prosseguir no fluxo de compartilhamento de
+                dados e serviços.
+
+
+                NO_AUTHORITY_PERSON_MISMATCH: Quando a identidade autenticada
+                não corresponde àquela para a qual o consentimento foi criado.
+                Aplica-se ao Hybrid Flow.
               enum:
                 - NO_AUTHORITY
                 - NO_AUTHORITY_PERSON_MISMATCH
                 - NO_CREDENTIAL
-                - NONE
+                - ' NONE'
+                - CREDENTIAL_UNAVAILABLE
               example: NO_CREDENTIAL
             grantType:
               type: string
@@ -4105,6 +4805,9 @@ components:
                 - INICIADORA
                 - USUARIO
                 - DETENTORA
+                - USER
+                - ASPSP
+                - TPP
               example: INICIADORA
             rejectedFrom:
               type: string
@@ -4147,7 +4850,7 @@ components:
             companyProfileInfo:
               type: object
               properties:
-                naturezaJurídica:
+                naturezaJuridica:
                   type: string
                   description: >-
                     Código que identifica a constituição jurídico-institucional
@@ -4352,8 +5055,8 @@ components:
                 envio do valor FALSE.
               title: ''
               enum:
-                - 'TRUE'
-                - 'FALSE'
+                - 'true'
+                - 'false'
               example: 'FALSE'
             journeyLinkId:
               type: string
@@ -4399,6 +5102,7 @@ components:
                 - HYBRID_FLOW
                 - CIBA_FLOW
                 - FIDO_FLOW
+                - CIBA
               example: HYBRID_FLOW
             tokenId:
               type: string
@@ -4436,6 +5140,13 @@ components:
                 poderá ser gerado. Nessas situações, o campo tokenId deve ser
                 omitido do reporte à PCM.
               example: c9ng8aKzxNXm
+            expirationDateTime:
+              type: string
+              description: >-
+                Data e hora de expiração da permissão. Reflete a data limite de
+                validade do consentimento. Uma string com data e hora conforme
+                especificação RFC-3339, sempre com a utilização de timezone
+                UTC(UTC time format).
     ServerReportRequest:
       description: >-
         Representa os dados que deverão ser enviados para a inclusão de reportes
@@ -4640,6 +5351,7 @@ components:
                 - NO_AUTHORITY
                 - NO_AUTHORITY_PERSON_MISMATCH
                 - NO_CREDENTIAL, NONE
+                - CREDENTIAL_UNAVAILABLE
               example: NO_AUTHORITY
     ReportResponse:
       description: >-
@@ -5010,11 +5722,25 @@ components:
           pattern: >-
             ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
           description: >-
-            UUID RFC4122 que identifica uma transação específica entre dois participantes no ecossistema Open Finance. Este identificador é derivado do header HTTP x-fapi-interaction-id, conforme especificação RFC4122 para geração de identificadores únicos universais. Serve como chave de correlação fundamental para rastreabilidade, auditoria e conciliação de transações entre instituições participantes. Mais informações em Cabeçalhos HTTP na documentação de produtos do Open Finance Brasil
+            Role CLIENT
+
+            UUID RFC4122 que identifica uma transação específica entre dois
+            participantes no ecossistema Open Finance. Este identificador é
+            derivado do header HTTP x-fapi-interaction-id, conforme
+            especificação RFC4122 para geração de identificadores únicos
+            universais. Serve como chave de correlação fundamental para
+            rastreabilidade, auditoria e conciliação de transações entre
+            instituições participantes. Mais informações em Cabeçalhos HTTP na
+            documentação de produtos do Open Finance Brasil
+
 
             Regra de Preenchimento:
 
-            OBRIGATÓRIO em todos os cenários onde o x-fapi-interaction-id foi gerado, incluindo respostas com status 4xx (incluindo 408 - timeout), respostas com status 5xx recebidas e transações completadas com sucesso
+
+            OBRIGATÓRIO em todos os cenários onde o x-fapi-interaction-id foi
+            gerado, incluindo respostas com status 4xx (incluindo 408 -
+            timeout), respostas com status 5xx recebidas e transações
+            completadas com sucesso
           example: d78fc4e5-37ca-4da3-adf2-9b082bf92280
         clientSSId:
           type: string
@@ -5246,11 +5972,11 @@ components:
         fapiInteractionId:
           type: string
           description: >-
-            UUID RFC4122 que identifica uma transação específica entre dois participantes no ecossistema Open Finance. Este identificador é derivado do header HTTP x-fapi-interaction-id, conforme especificação RFC4122 para geração de identificadores únicos universais. Serve como chave de correlação fundamental para rastreabilidade, auditoria e conciliação de transações entre instituições participantes. Mais informações em Cabeçalhos HTTP na documentação de produtos do Open Finance Brasil
-
-            Regras de preenchimento
-
-            OBRIGATÓRIO quando o x-fapi-interaction-id foi recebido na requisição ou quando o Server gerou o x-fapi-interaction-id conforme especificação da API de Produto. Falhas de aplicação, validação, autorização, timeout, indisponibilidade de dependências ou erros internos (5xx) NÃO caracterizam, por si só, falha crítica para fins de ausência do x-fapi-interaction-id, desde que a requisição tenha sido recebida pelo Server.
+            UUID que identifica uma transação específica entre dois
+            participantes. Esse dado pode ser encontrado no header
+            x-fapi-interaction-id que é informado pelo Client e devolvido pelo
+            Server. Mais informações em Cabeçalhos HTTP na documentação do Open
+            Finance Brasil.
           maxLength: 36
           pattern: >-
             ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
@@ -5321,7 +6047,27 @@ components:
           maxLength: 36
           pattern: >-
             ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
-          description: Identificador da organização para onde a chamada foi feita.
+          description: >-
+            UUID RFC4122 que identifica uma transação específica entre dois
+            participantes no ecossistema Open Finance. Este identificador é
+            derivado do header HTTP x-fapi-interaction-id, conforme
+            especificação RFC4122 para geração de identificadores únicos
+            universais. Serve como chave de correlação fundamental para
+            rastreabilidade, auditoria e conciliação de transações entre
+            instituições participantes. Mais informações em Cabeçalhos HTTP na
+            documentação de produtos do Open Finance Brasil
+
+
+            Regras de preenchimento
+
+
+            OBRIGATÓRIO quando o x-fapi-interaction-id foi recebido na
+            requisição ou quando o Server gerou o x-fapi-interaction-id conforme
+            especificação da API de Produto. Falhas de aplicação, validação,
+            autorização, timeout, indisponibilidade de dependências ou erros
+            internos (5xx) NÃO caracterizam, por si só, falha crítica para fins
+            de ausência do x-fapi-interaction-id, desde que a requisição tenha
+            sido recebida pelo Server.
           example: c1ca8e62-9d6f-4ea3-84f2-d66bc0a8f7dc
         portabilityId:
           type: string
@@ -5733,8 +6479,6 @@ components:
               - AWAITING_HANDOFF
               - AWAITING_USER_AUTH
               - AWAITING_REDIRECT_TO_APP
-              - AUTHORISED
-              - REJECTED 
             description: Tipo do fluxo de Hybridflow
           timestamp:
             type: string
@@ -6267,9 +7011,8 @@ components:
             - IMMEDIATE
             - RECURRENT
             - SWEEPING
+            - AUTOMATIC
             - SCHEDULED
-            - WITHDRAW
-            - CHANGE
           example: RECURRENT
         statusReasonCode:
           type: string
@@ -6356,6 +7099,506 @@ components:
         - reportId
         - paymentId
         - status
+    CibaBcAuthorize:
+      type: object
+      properties:
+        authReqId:
+          type: string
+          description: >-
+            Identificador da transação CIBA retornado pela transmissora na
+            resposta do bc-authorize (parâmetro auth_req_id do protocolo). Não
+            existe quando o bc-authorize falha.
+          example: auth_req_A1B2C3D4E5F6G7H8
+        clientOrgId:
+          type: string
+          description: >-
+            A ser enviado vazio caso o report seja da mesma instituição que
+            obteve o token para uso da PCM e, caso contrário, deve ser
+            preenchido com o organisationId da instituição filha para o qual a
+            instituição mãe está fazendo o report.
+          pattern: >-
+            ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+          format: uuid
+          maxLength: 36
+          example: 56411f7e-d58b-44a8-8a2b-ff326d3f2955
+        consentId:
+          type: string
+          description: >-
+            O consentId é o identificador único do consentimento e deverá ser um
+            URN - Uniform Resource Name.
+          maxLength: 256
+          pattern: >-
+            ^urn:[a-zA-Z0-9][a-zA-Z0-9\-]{0,31}:[a-zA-Z0-9()+,\-.:=@;$_!*'%\/?#]+$
+          example: urn:bancoex:C1DD33123
+        correlationId:
+          type: string
+          description: >-
+            Identificador de correlação definido pela instituição, para
+            relacionar a resposta da PCM ao reporte enviado. Texto livre,
+            devolvido sem alteração na response. Valores acima de 100 caracteres
+            são truncados.
+          pattern: ^[- /:_.',0-9a-zA-Z]{0,100}$
+          maxLength: 100
+          example: corr-bc-authorize-0001
+        error:
+          type: string
+          description: >-
+            Código de erro retornado na jornada CIBA. Informar quando houver
+            erro.
+          example: invalid_login_hint
+        httpMethod:
+          type: string
+          description: Método HTTP da solicitação
+          enum:
+            - POST
+            - GET
+            - PATCH
+            - DELETE
+          example: POST
+        loginHint:
+          type: string
+          description: >-
+            Identificador do contexto da autorização enviado no bc-authorize
+            (parâmetro login_hint do protocolo). Na jornada de Dados Cadastrais
+            e Transacionais, corresponde ao consentId.
+          example: urn:bancoex:C1DD33123
+        os:
+          type: string
+          description: Sistema Operacional utilizado
+          enum:
+            - ANDROID
+            - IOS
+            - LINUX
+            - MACOS
+            - OTHER
+            - UNIX
+            - WINDOWS
+          example: ANDROID
+        osVersion:
+          type: string
+          description: Versão do Sistema Operacional utilizado
+          example: '20.04'
+        platform:
+          type: string
+          description: Identifica a plataforma utilizada
+          enum:
+            - APP
+            - BROWSER
+        statusCode:
+          type: number
+          description: Status de retorno HTTP da solicitação
+          example: 200
+        timestamp:
+          type: string
+          description: >-
+            Data/Hora UTC no formato ISO8601 com milissegundos
+            (YYYY-MM-DDTHH:mm:ss.sssZ) do momento em que a chamada foi
+            disparada, imediatamente antes do primeiro byte enviado na
+            requisição.
+          format: date-time
+          pattern: >-
+            ^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-][01]\d:[0-5]\d)$
+          maxLength: 28
+          example: '2021-11-11T18:08:08.278Z'
+      required:
+        - clientOrgId
+        - consentId
+        - httpMethod
+        - loginHint
+        - statusCode
+        - timestamp
+    CibaNotification:
+      type: object
+      properties:
+        authReqId:
+          type: string
+          description: >-
+            Identificador da transação CIBA retornado pela transmissora na
+            resposta do bc-authorize (parâmetro auth_req_id do protocolo). Não
+            existe quando o bc-authorize falha.
+          example: auth_req_A1B2C3D4E5F6G7H8
+        consentId:
+          type: string
+          description: >-
+            O consentId é o identificador único do consentimento e deverá ser um
+            URN - Uniform Resource Name.
+          maxLength: 256
+          pattern: >-
+            ^urn:[a-zA-Z0-9][a-zA-Z0-9\-]{0,31}:[a-zA-Z0-9()+,\-.:=@;$_!*'%\/?#]+$
+          example: urn:bancoex:C1DD33123
+        correlationId:
+          type: string
+          description: >-
+            Identificador de correlação definido pela instituição, para
+            relacionar a resposta da PCM ao reporte enviado. Texto livre,
+            devolvido sem alteração na response. Valores acima de 100 caracteres
+            são truncados.
+          pattern: ^[- /:_.',0-9a-zA-Z]{0,100}$
+          maxLength: 100
+          example: corr-bc-authorize-0001
+        httpMethod:
+          type: string
+          description: Método HTTP da solicitação
+          enum:
+            - POST
+            - GET
+            - PATCH
+            - DELETE
+          example: POST
+        notificationTimeStamp:
+          type: string
+          description: "Data/Hora UTC no formato ISO8601 com milissegundos (YYYY-MM-DDTHH:mm:ss.sssZ) do momento em que a transmissora notificou o cliente ou os aprovadores.\t"
+          pattern: >-
+            ^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-][01]\d:[0-5]\d)$
+          format: date-time
+          maxLength: 28
+          example: '2021-11-11T18:08:08.278Z'
+        os:
+          type: string
+          description: Sistema Operacional utilizado
+          enum:
+            - ANDROID
+            - IOS
+            - LINUX
+            - MACOS
+            - OTHER
+            - UNIX
+            - WINDOWS
+          example: ANDROID
+        osVersion:
+          type: string
+          description: Versão do Sistema Operacional utilizado
+          example: '20.04'
+        platform:
+          type: string
+          description: Identifica a plataforma utilizada
+          enum:
+            - APP
+            - BROWSER
+        statusCode:
+          type: number
+          description: Status de retorno HTTP da solicitação
+          example: 200
+        timestamp:
+          type: string
+          description: >-
+            Data/Hora UTC no formato ISO8601 com milissegundos
+            (YYYY-MM-DDTHH:mm:ss.sssZ) do momento em que a chamada foi
+            disparada, imediatamente antes do primeiro byte enviado na
+            requisição.
+          format: date-time
+          pattern: >-
+            ^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-][01]\d:[0-5]\d)$
+          maxLength: 28
+          example: '2021-11-11T18:08:08.278Z'
+        serverOrgId:
+          type: string
+          description: >-
+            A ser enviado vazio caso o report seja da mesma instituição que
+            obteve o token para uso da PCM e, caso contrário, deve ser
+            preenchido com o organisationId da instituição filha para o qual a
+            instituição mãe está fazendo o report.
+          maxLength: 36
+      required:
+        - consentId
+        - httpMethod
+        - notificationTimeStamp
+        - statusCode
+        - timestamp
+        - authReqId
+        - serverOrgId
+    CibaApproval:
+      type: object
+      properties:
+        authReqId:
+          type: string
+          description: >-
+            Identificador da transação CIBA retornado pela transmissora na
+            resposta do bc-authorize (parâmetro auth_req_id do protocolo). Não
+            existe quando o bc-authorize falha.
+        consentId:
+          type: string
+          description: >-
+            O consentId é o identificador único do consentimento e deverá ser um
+            URN - Uniform Resource Name.
+          maxLength: 256
+          pattern: >-
+            ^urn:[a-zA-Z0-9][a-zA-Z0-9\-]{0,31}:[a-zA-Z0-9()+,\-.:=@;$_!*'%\/?#]+$
+          example: urn:bancoex:C1DD33123
+        consentWasApproved:
+          type: string
+          description: >-
+            Indica se o consentimento foi aprovado pelo cliente ou pelos
+            aprovadores no canal da transmissora.
+          enum:
+            - 'TRUE'
+            - 'FALSE'
+        correlationId:
+          type: string
+          description: >-
+            Identificador de correlação definido pela instituição, para
+            relacionar a resposta da PCM ao reporte enviado. Texto livre,
+            devolvido sem alteração na response. Valores acima de 100 caracteres
+            são truncados.
+          pattern: ^[- /:_.',0-9a-zA-Z]{0,100}$
+          maxLength: 100
+          example: corr-bc-authorize-0001
+        httpMethod:
+          type: string
+          description: Método HTTP da solicitação
+          enum:
+            - POST
+            - GET
+            - PATCH
+            - DELETE
+          example: POST
+        notificationTimeStamp:
+          type: string
+          description: "Data/Hora UTC no formato ISO8601 com milissegundos (YYYY-MM-DDTHH:mm:ss.sssZ) do momento em que a transmissora notificou o cliente ou os aprovadores.\t"
+          pattern: >-
+            ^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-][01]\d:[0-5]\d)$
+          format: date-time
+          maxLength: 28
+          example: '2021-11-11T18:08:08.278Z'
+        os:
+          type: string
+          description: Sistema Operacional utilizado
+          enum:
+            - ANDROID
+            - IOS
+            - LINUX
+            - MACOS
+            - OTHER
+            - UNIX
+            - WINDOWS
+          example: ANDROID
+        osVersion:
+          type: string
+          description: Versão do Sistema Operacional utilizado
+          example: '20.04'
+        platform:
+          type: string
+          description: Identifica a plataforma utilizada
+          enum:
+            - APP
+            - BROWSER
+        serverOrgId:
+          type: string
+          description: >-
+            A ser enviado vazio caso o report seja da mesma instituição que
+            obteve o token para uso da PCM e, caso contrário, deve ser
+            preenchido com o organisationId da instituição filha para o qual a
+            instituição mãe está fazendo o report.
+          maxLength: 36
+        statusCode:
+          type: number
+          description: Status de retorno HTTP da solicitação
+          example: 200
+        timestamp:
+          type: string
+          description: >-
+            Data/Hora UTC no formato ISO8601 com milissegundos
+            (YYYY-MM-DDTHH:mm:ss.sssZ) do momento em que a chamada foi
+            disparada, imediatamente antes do primeiro byte enviado na
+            requisição.
+          format: date-time
+          pattern: >-
+            ^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-][01]\d:[0-5]\d)$
+          example: '2021-11-11T18:08:08.278Z'
+      required:
+        - consentId
+        - consentWasApproved
+        - httpMethod
+        - notificationTimeStamp
+        - serverOrgId
+        - statusCode
+        - timestamp
+        - authReqId
+    CibaClientCb:
+      type: object
+      properties:
+        authReqId:
+          type: string
+          description: >-
+            Identificador da transação CIBA retornado pela transmissora na
+            resposta do bc-authorize (parâmetro auth_req_id do protocolo). Não
+            existe quando o bc-authorize falha.
+          example: auth_req_A1B2C3D4E5F6G7H8
+        clientOrgId:
+          type: string
+          description: >-
+            A ser enviado vazio caso o report seja da mesma instituição que
+            obteve o token para uso da PCM e, caso contrário, deve ser
+            preenchido com o organisationId da instituição filha para o qual a
+            instituição mãe está fazendo o report.
+          pattern: >-
+            ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+          format: uuid
+          maxLength: 36
+          example: 56411f7e-d58b-44a8-8a2b-ff326d3f2955
+        consentId:
+          type: string
+          description: >-
+            O consentId é o identificador único do consentimento e deverá ser um
+            URN - Uniform Resource Name.
+          maxLength: 256
+          pattern: >-
+            ^urn:[a-zA-Z0-9][a-zA-Z0-9\-]{0,31}:[a-zA-Z0-9()+,\-.:=@;$_!*'%\/?#]+$
+          example: urn:bancoex:C1DD33123
+        correlationId:
+          type: string
+          description: >-
+            Identificador de correlação definido pela instituição, para
+            relacionar a resposta da PCM ao reporte enviado. Texto livre,
+            devolvido sem alteração na response. Valores acima de 100 caracteres
+            são truncados.
+          pattern: ^[- /:_.',0-9a-zA-Z]{0,100}$
+          maxLength: 100
+          example: corr-bc-authorize-0001
+        error:
+          type: string
+          description: >-
+            Código de erro retornado na jornada CIBA. Informar quando houver
+            erro.
+          example: invalid_login_hint
+        httpMethod:
+          type: string
+          description: Método HTTP da solicitação
+          enum:
+            - POST
+            - GET
+            - PATCH
+            - DELETE
+          example: POST
+        os:
+          type: string
+          description: Sistema Operacional utilizado
+          enum:
+            - ANDROID
+            - IOS
+            - LINUX
+            - MACOS
+            - OTHER
+            - UNIX
+            - WINDOWS
+          example: ANDROID
+        osVersion:
+          type: string
+          description: Versão do Sistema Operacional utilizado
+          example: '20.04'
+        platform:
+          type: string
+          description: Identifica a plataforma utilizada
+          enum:
+            - APP
+            - BROWSER
+        statusCode:
+          type: number
+          description: Status de retorno HTTP da solicitação
+          example: 200
+        timestamp:
+          type: string
+          description: >-
+            Data/Hora UTC no formato ISO8601 com milissegundos
+            (YYYY-MM-DDTHH:mm:ss.sssZ) do momento em que a chamada foi
+            disparada, imediatamente antes do primeiro byte enviado na
+            requisição.
+          format: date-time
+          pattern: >-
+            ^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-][01]\d:[0-5]\d)$
+          maxLength: 28
+          example: '2021-11-11T18:08:08.278Z'
+      required:
+        - clientOrgId
+        - consentId
+        - httpMethod
+        - statusCode
+        - timestamp
+    CibaServerCb:
+      type: object
+      properties:
+        authReqId:
+          type: string
+          description: >-
+            Identificador da transação CIBA retornado pela transmissora na
+            resposta do bc-authorize (parâmetro auth_req_id do protocolo). Não
+            existe quando o bc-authorize falha.
+        consentId:
+          type: string
+          description: >-
+            O consentId é o identificador único do consentimento e deverá ser um
+            URN - Uniform Resource Name.
+          maxLength: 256
+          pattern: >-
+            ^urn:[a-zA-Z0-9][a-zA-Z0-9\-]{0,31}:[a-zA-Z0-9()+,\-.:=@;$_!*'%\/?#]+$
+          example: urn:bancoex:C1DD33123
+        error:
+          type: string
+          description: >-
+            Código de erro retornado na jornada CIBA. Informar quando houver
+            erro.
+          example: invalid_login_hint
+        httpMethod:
+          type: string
+          description: Método HTTP da solicitação
+          enum:
+            - POST
+            - GET
+            - PATCH
+            - DELETE
+          example: POST
+        os:
+          type: string
+          description: Sistema Operacional utilizado
+          enum:
+            - ANDROID
+            - IOS
+            - LINUX
+            - MACOS
+            - OTHER
+            - UNIX
+            - WINDOWS
+          example: ANDROID
+        osVersion:
+          type: string
+          description: Versão do Sistema Operacional utilizado
+          example: '20.04'
+        platform:
+          type: string
+          description: Identifica a plataforma utilizada
+          enum:
+            - APP
+            - BROWSER
+        serverOrgId:
+          type: string
+          description: >-
+            A ser enviado vazio caso o report seja da mesma instituição que
+            obteve o token para uso da PCM e, caso contrário, deve ser
+            preenchido com o organisationId da instituição filha para o qual a
+            instituição mãe está fazendo o report.
+          maxLength: 36
+        statusCode:
+          type: number
+          description: Status de retorno HTTP da solicitação
+          example: 200
+        timestamp:
+          type: string
+          description: >-
+            Data/Hora UTC no formato ISO8601 com milissegundos
+            (YYYY-MM-DDTHH:mm:ss.sssZ) do momento em que a chamada foi
+            disparada, imediatamente antes do primeiro byte enviado na
+            requisição.
+          format: date-time
+          pattern: >-
+            ^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-][01]\d:[0-5]\d)$
+          maxLength: 28
+          example: '2021-11-11T18:08:08.278Z'
+      required:
+        - consentId
+        - httpMethod
+        - serverOrgId
+        - statusCode
+        - timestamp
   responses:
     Default429Error:
       description: ''
@@ -6473,6 +7716,9 @@ components:
       scheme: bearer
       bearerFormat: JWT
     bearer:
+      type: http
+      scheme: bearer
+    '{{access_token}}':
       type: http
       scheme: bearer
 servers: []
